@@ -1,0 +1,24 @@
+# Build artifacts & compiled binaries
+dist/
+*.exe
+*.cgi
+*.out
+*.test
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
