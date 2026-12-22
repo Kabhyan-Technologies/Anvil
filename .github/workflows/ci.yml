@@ -23,4 +23,4 @@ jobs:
         run: go test -v ./...
 
       - name: Enforce Hexagonal boundaries
-        run: go run ./tooling/cli arch:check .
+        run: go run ./cmd/anvil arch:check .

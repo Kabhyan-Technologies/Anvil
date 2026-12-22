@@ -24,15 +24,29 @@ A fast, zero-dependency **Hexagonal Architecture (Ports & Adapters)** web framew
 
 ## Installation
 
+### 1. Install the `anvil` CLI globally (like `laravel new`)
 ```bash
-go get github.com/Kabhyan-Technologies/Anvil
+go install github.com/Kabhyan-Technologies/Anvil/cmd/anvil@latest
+anvil new my-app --template=minimal
 ```
 
-Or clone and run directly:
+### 2. Zero-install scaffolder (like `composer create-project`)
+```bash
+go run github.com/Kabhyan-Technologies/Anvil/cmd/anvil@latest new my-app --template=minimal
+```
 
+### 3. Add as a library to an existing Go project
+```bash
+go get github.com/Kabhyan-Technologies/Anvil@latest
+```
+
+### 4. Prebuilt Binaries
+Download `anvil` for **Linux**, **macOS**, or **Windows** from [GitHub Releases](https://github.com/Kabhyan-Technologies/Anvil/releases) once a `v*` tag is published.
+
+### 5. Clone and run directly
 ```bash
 git clone https://github.com/Kabhyan-Technologies/Anvil.git
-cd anvil
+cd Anvil
 go test ./...
 ```
 
@@ -45,7 +59,7 @@ go test ./...
 go test -v ./...
 
 # Check Hexagonal Architecture boundary rules
-go run ./tooling/cli arch:check .
+go run ./cmd/anvil arch:check .
 
 # Run the Tier 1 minimal example (REST API)
 go run ./examples/minimal
@@ -97,9 +111,10 @@ anvil/
 │       ├── memory/        # In-memory fakes (Cache, Clock, Logger)
 │       ├── queue/         # SyncQueue & cron-safe SQLQueue (WorkOnce)
 │       └── sql/           # Portable DSN builder (SQLite/MySQL/Postgres) & TxManager
+├── cmd/
+│   └── anvil/             # The `anvil` CLI (`go install .../cmd/anvil@latest`)
 ├── tooling/
-│   ├── archcheck/         # Static Go AST architecture boundary linter
-│   └── cli/               # The `anvil` CLI
+│   └── archcheck/         # Static Go AST architecture boundary linter
 ├── examples/
 │   ├── minimal/           # Tier 1 vertical slice example
 │   └── modular/           # Tier 3 bounded-context modular monolith example
